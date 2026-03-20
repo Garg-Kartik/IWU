@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIML-501 Portfolio | Kartik Garg</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    /* ---- Header ---- */
+    .site-header {
+      background: #1e2a38;
+      color: #fff;
+      padding: 28px 48px;
+    }
+    .site-header h1 { font-size: 1.5rem; font-weight: bold; }
+    .site-header p { font-size: 0.84rem; color: #9aabbb; margin-top: 6px; font-style: italic; }
+
+    /* ---- Tab nav ---- */
+    .tab-nav {
+      background: #fff;
+      border-bottom: 2px solid #ddd;
+      display: flex;
+      padding: 0 48px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 14px 20px;
+      font-family: Georgia, serif;
+      font-size: 0.86rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      color: #666;
+    }
+    .tab-btn:hover { color: #222; }
+    .tab-btn.active { border-bottom-color: #3a6ea5; color: #222; font-weight: bold; }
+
+    /* ---- Pages ---- */
+    .page { display: none; max-width: 980px; margin: 44px auto; padding: 0 32px 70px; }
+    .page.active { display: block; }
+
+    /* ---- Section header ---- */
+    .sec-label {
+      font-size: 0.7rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #3a6ea5;
+      color: #3a6ea5;
+      margin-bottom: 14px;
+      margin-top: 36px;
+    }
+    .sec-label.gray { border-color: #888; color: #555; }
+    .sec-label.orange { border-color: #c07430; color: #c07430; }
+
+    /* ---- Bio / value prop cards ---- */
+    .card {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      line-height: 1.75;
+      font-size: 0.9rem;
+      color: #333;
+    }
+    .card h3 { font-size: 1rem; font-weight: bold; color: #1e2a38; margin-bottom: 10px; }
+    .card p + p { margin-top: 10px; }
+    .card ul { padding-left: 20px; margin-top: 8px; }
+    .card ul li { margin-bottom: 5px; }
+
+    /* ---- Artifact page title ---- */
+    .artifact-head { margin-bottom: 28px; }
+    .artifact-head h2 { font-size: 1.4rem; font-weight: bold; color: #1e2a38; margin-bottom: 4px; }
+    .artifact-head p { font-size: 0.84rem; color: #888; font-style: italic; }
+
+    /* ---- Artifact metadata fields ---- */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .meta-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 16px 18px;
+    }
+    .meta-box.full { grid-column: 1 / -1; }
+    .meta-box h4 {
+      font-size: 0.7rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #3a6ea5;
+      margin-bottom: 8px;
+    }
+    .meta-box p, .meta-box li { font-size: 0.86rem; color: #333; line-height: 1.65; }
+    .meta-box ul { padding-left: 18px; }
+    .meta-box ul li { margin-bottom: 4px; }
+
+    /* ---- Value proposition box ---- */
+    .vp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 0;
+    }
+    .vp-box { background: #fff; border: 1px solid #ddd; padding: 16px 18px; }
+    .vp-box h4 { font-size: 0.7rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #c07430; margin-bottom: 8px; }
+    .vp-box p { font-size: 0.86rem; color: #333; line-height: 1.65; }
+
+    /* ---- Main content tables ---- */
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 8px; }
+    thead tr { background: #f4f4f4; }
+    th { text-align: left; padding: 8px 10px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: bold; border-bottom: 2px solid #ccc; }
+    td { padding: 9px 10px; vertical-align: top; border-bottom: 1px solid #e8e8e8; line-height: 1.5; }
+    tr:last-child td { border-bottom: none; }
+    .algo-name { font-weight: bold; font-size: 0.88rem; }
+
+    .domain-tag { display: inline-block; font-size: 0.67rem; font-weight: bold; padding: 1px 6px; border-radius: 3px; margin-right: 2px; margin-top: 3px; color: #fff; }
+    .t-tab { background: #4a9e6b; }
+    .t-cv  { background: #8b4fa8; }
+    .t-nlp { background: #c0392b; }
+    .t-gen { background: #2471a3; }
+
+    /* ---- Relationship grid ---- */
+    .rel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .rel-box { border: 1px solid #ddd; padding: 14px 16px; background: #fff; }
+    .rel-box h4 { font-size: 0.86rem; font-weight: bold; margin-bottom: 8px; }
+    .rel-box ul { padding-left: 16px; font-size: 0.82rem; color: #333; line-height: 1.6; }
+
+    /* ---- SVG diagram wrapper ---- */
+    .diagram-wrap { margin: 14px 0; background: #fff; border: 1px solid #ddd; padding: 24px 20px; text-align: center; }
+    .diagram-wrap svg { max-width: 100%; }
+
+    /* ---- How grid ---- */
+    .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .how-box { border: 1px solid #ddd; padding: 14px 16px; background: #fff; }
+    .how-box h4 { font-size: 0.86rem; font-weight: bold; margin-bottom: 8px; }
+    .how-box ul { padding-left: 16px; font-size: 0.82rem; line-height: 1.6; color: #333; }
+
+    /* ---- Summary key cols ---- */
+    .key-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .key-col { background: #fff; border: 1px solid #ddd; border-top: 3px solid #ccc; padding: 16px; }
+    .key-col.blue-top { border-top-color: #3a6ea5; }
+    .key-col.gray-top { border-top-color: #4a4a4a; }
+    .key-col.orange-top { border-top-color: #c07430; }
+    .key-col h4 { font-size: 0.86rem; font-weight: bold; margin-bottom: 8px; }
+    .key-col ul { padding-left: 16px; font-size: 0.82rem; line-height: 1.6; color: #444; }
+
+    .summary-text { background: #fff; border: 1px solid #ddd; padding: 18px 20px; font-size: 0.87rem; line-height: 1.75; color: #333; margin-top: 14px; }
+
+    /* ---- Page footer ---- */
+    .page-footer { text-align: center; margin-top: 50px; font-size: 0.72rem; color: #bbb; border-top: 1px solid #eee; padding-top: 14px; }
+
+    @media (max-width: 660px) {
+      .rel-grid, .how-grid, .key-cols, .meta-grid, .vp-grid { grid-template-columns: 1fr; }
+      .meta-box.full { grid-column: auto; }
+      .tab-btn { padding: 11px 12px; font-size: 0.78rem; }
+      .page { padding: 0 16px 50px; }
+      .site-header { padding: 20px 20px; }
+      .tab-nav { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================================================  HEADER  -->
+<div class="site-header">
+  <h1>AIML-501 Model Development: Professional ePortfolio</h1>
+  <p>Kartik Garg</p>
+</div>
+
+<!-- ======================================================  NAV  -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('home', this)">About Me</button>
+  <button class="tab-btn" onclick="showTab('a15', this)">Artifact 1.5: ML Algorithm Types</button>
+  <button class="tab-btn" onclick="showTab('a24', this)">Artifact 2.4: Neural Network Components</button>
+</nav>
+
+
+<!-- ====================================================== PAGE: ABOUT ME  -->
+<div id="home" class="page active">
+
+  <div class="sec-label">Professional Bio</div>
+  <div class="card">
+    <p>My name is Kartik Garg. I am a graduate student in AI and Machine Learning at Indiana Wesleyan University, February 2026 cohort. I came into AIML-501 Model Development directly after transferring a prior ML course, so this is my first semester fully inside the IWU program.</p>
+    <p>My background is in technology. I am drawn to ML because of how directly it connects to real problems, not just the theory, but what actually happens when you build and deploy a model. This program is helping me close the gap between knowing how algorithms work on paper and being able to use them in practice.</p>
+  </div>
+
+  <div class="sec-label">Personal Value Proposition</div>
+  <div class="card">
+    <p>I am good at breaking things down. Whether it is a complex algorithm or a messy dataset, I tend to work through it step by step and find a clear way to explain what is happening. That is the skill I am leaning into in this portfolio: not just showing the work, but making it readable and useful for someone else.</p>
+    <p>What I am building toward: the ability to not just run models but understand them well enough to troubleshoot, explain, and improve them. I think that combination is where most of the real value in ML actually lives.</p>
+  </div>
+
+  <div class="sec-label gray">Artifacts in This Portfolio</div>
+  <div class="card">
+    <ul>
+      <li><strong>Artifact 1.5: ML Algorithm Types</strong> - a visual reference guide to 8+ algorithms organized by learning type and domain.</li>
+      <li><strong>Artifact 2.4: Neural Network Components</strong> - architecture diagram and breakdown of the six core neural network components.</li>
+    </ul>
+    <p style="margin-top:10px; font-size:0.83rem; color:#777; font-style:italic;">More artifacts will be added as the course progresses.</p>
+  </div>
+
+  <div class="page-footer">AIML-501 | Professional Portfolio | Kartik Garg | Indiana Wesleyan University</div>
+</div>
+
+
+<!-- ====================================================== PAGE: ARTIFACT 1.5  -->
+<div id="a15" class="page">
+
+  <div class="artifact-head">
+    <h2>ML Algorithm Types: Visual Framework</h2>
+    <p>Artifact 1.5 &nbsp;|&nbsp; AIML-501 Model Development</p>
+  </div>
+
+  <!-- Metadata fields -->
+  <div class="meta-grid">
+
+    <div class="meta-box full">
+      <h4>Introduction</h4>
+      <p>A visual reference guide to common ML algorithm types, organized by learning paradigm (supervised vs. unsupervised) and application domain. Designed to show how algorithms relate to each other and where each one is typically used.</p>
+    </div>
+
+    <div class="meta-box">
+      <h4>Objective</h4>
+      <p>Build a clear overview of the major ML algorithm types and create a reference that communicates those distinctions to a general audience.</p>
+    </div>
+
+    <div class="meta-box">
+      <h4>Process</h4>
+      <ul>
+        <li>Reviewed course materials on supervised and unsupervised learning.</li>
+        <li>Mapped domain categories (tabular, CV, NLP, GenAI) to algorithm families.</li>
+        <li>Organized into a visual layout with descriptions and use cases.</li>
+      </ul>
+    </div>
+
+    <div class="meta-box">
+      <h4>Tools and Technologies Used</h4>
+      <ul>
+        <li>HTML / CSS (visual layout)</li>
+        <li>Microsoft PowerPoint (slide version)</li>
+        <li>Course readings and lecture materials</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="sec-label orange" style="margin-top:28px;">Value Proposition</div>
+  <div class="vp-grid">
+    <div class="vp-box">
+      <h4>Unique Value</h4>
+      <p>Puts 8+ algorithms in one view with consistent formatting so they can be compared side by side. Designed to be skimmable and practically useful rather than exhaustive.</p>
+    </div>
+    <div class="vp-box">
+      <h4>Relevance</h4>
+      <p>Choosing the right algorithm for a problem is one of the most practical questions in ML. This artifact maps algorithms to domains and use cases, making it useful for anyone building their first mental model of the field.</p>
+    </div>
+  </div>
+
+  <!-- ARTIFACT CONTENT -->
+  <div class="sec-label" style="margin-top:36px;">Artifact: Visual Framework</div>
+
+  <div class="sec-label blue" style="margin-top:20px; font-size:0.68rem;">Supervised Learning (trained on labeled data)</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">Algorithm</th>
+        <th style="width:14%">Domain</th>
+        <th style="width:36%">How It Works</th>
+        <th style="width:32%">Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="algo-name">Linear Regression</span></td>
+        <td><span class="domain-tag t-tab">Tabular</span></td>
+        <td>Fits a straight line through data by minimizing prediction error. Works when the output is a number and the relationship with inputs is roughly linear.</td>
+        <td>House price prediction, sales forecasting, estimating insurance costs.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Decision Tree</span></td>
+        <td><span class="domain-tag t-tab">Tabular</span></td>
+        <td>Splits data into branches using yes/no questions on feature values until a prediction is reached. Easy to read and interpret.</td>
+        <td>Loan approval, customer churn, medical diagnosis support.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Random Forest</span></td>
+        <td><span class="domain-tag t-tab">Tabular</span></td>
+        <td>Trains many decision trees on random data subsets and combines their votes. Reduces the overfitting problem that a single tree tends to have.</td>
+        <td>Fraud detection, credit scoring, disease risk prediction.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Gradient Boosting (XGBoost)</span></td>
+        <td><span class="domain-tag t-tab">Tabular</span></td>
+        <td>Adds trees one at a time, each correcting the previous tree's errors. Strong on structured data and tends to outperform Random Forest on most tabular tasks.</td>
+        <td>Demand forecasting, ad click prediction, Kaggle competitions.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Support Vector Machine</span></td>
+        <td><span class="domain-tag t-tab">Tabular</span><span class="domain-tag t-cv">CV</span></td>
+        <td>Finds the widest possible boundary between two classes. Kernel functions let it handle data that is not linearly separable.</td>
+        <td>Spam filtering, digit recognition, gene expression classification.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Convolutional Neural Network</span></td>
+        <td><span class="domain-tag t-cv">CV</span><span class="domain-tag t-gen">GenAI</span></td>
+        <td>Learnable filters slide across an image to detect edges, textures, and shapes. Deeper layers build up to higher-level features used for classification.</td>
+        <td>Tumor detection in X-rays, self-driving perception, face recognition.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-label orange" style="margin-top:28px; font-size:0.68rem;">Unsupervised Learning (no labels needed)</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">Algorithm</th>
+        <th style="width:14%">Domain</th>
+        <th style="width:36%">How It Works</th>
+        <th style="width:32%">Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="algo-name">K-Means Clustering</span></td>
+        <td><span class="domain-tag t-tab">Tabular</span></td>
+        <td>Groups data into K clusters by placing centroids and assigning each point to the nearest one. Repeats until the clusters stop changing.</td>
+        <td>Customer segmentation, document grouping, network anomaly detection.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">PCA</span></td>
+        <td><span class="domain-tag t-tab">Tabular</span><span class="domain-tag t-cv">CV</span></td>
+        <td>Reduces the number of features by finding directions of maximum variance in the data. Keeps most of the useful information in fewer dimensions.</td>
+        <td>Preprocessing genomics data, speeding up training, image compression.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-label gray" style="margin-top:28px; font-size:0.68rem;">Deep Learning and Generative AI (large-scale neural models)</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">Algorithm</th>
+        <th style="width:14%">Domain</th>
+        <th style="width:36%">How It Works</th>
+        <th style="width:32%">Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="algo-name">Transformer (BERT / GPT)</span></td>
+        <td><span class="domain-tag t-nlp">NLP</span><span class="domain-tag t-gen">GenAI</span></td>
+        <td>Self-attention layers let the model compare every word to every other word in a sequence. Pre-trained on large text corpora, then fine-tuned for specific tasks.</td>
+        <td>ChatGPT, Google Search, machine translation, code generation.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Diffusion Model</span></td>
+        <td><span class="domain-tag t-cv">CV</span><span class="domain-tag t-gen">GenAI</span></td>
+        <td>Learns to reverse a noise-adding process step by step until a clear image appears from static. Guided by a text or image prompt during generation.</td>
+        <td>AI image generation (Midjourney, DALL-E), video synthesis, drug discovery.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">How These Algorithms Relate</div>
+  <div class="rel-grid">
+    <div class="rel-box">
+      <h4>Supervised vs. Unsupervised</h4>
+      <ul>
+        <li>Supervised models need labeled training data, meaning a correct answer for each example.</li>
+        <li>Unsupervised models like K-Means and PCA find structure on their own, useful when labeling is costly.</li>
+        <li>Transformers sit in between: they self-supervise during pre-training, then are fine-tuned with labels.</li>
+      </ul>
+    </div>
+    <div class="rel-box">
+      <h4>Complexity Spectrum</h4>
+      <ul>
+        <li>Linear Regression and Decision Trees are simple to explain but struggle with complex patterns.</li>
+        <li>Random Forest and Gradient Boosting are more powerful and still work well on tabular data.</li>
+        <li>CNNs, Transformers, and Diffusion Models reach the highest accuracy but require large data and compute.</li>
+      </ul>
+    </div>
+    <div class="rel-box">
+      <h4>Domain Overlap</h4>
+      <ul>
+        <li>SVMs and CNNs both handle Computer Vision, but CNNs scale much better to large image datasets.</li>
+        <li>PCA is often used as a preprocessing step before training a supervised model.</li>
+        <li>Transformers cover both NLP tasks and Generative AI using the same core architecture.</li>
+      </ul>
+    </div>
+    <div class="rel-box">
+      <h4>Generative AI vs. Predictive Models</h4>
+      <ul>
+        <li>Predictive models output a label or number. Generative models create new content like images or text.</li>
+        <li>Diffusion models have mostly replaced GANs for image generation due to better stability.</li>
+        <li>GPT-family Transformers handle both language understanding and generation from the same base model.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meta-box full" style="margin-top:28px; background:#fff; border:1px solid #ddd; padding:16px 18px;">
+    <h4>References</h4>
+    <p style="font-size:0.84rem; color:#444; line-height:1.7;">
+      Course materials, AIML-501 Model Development, Indiana Wesleyan University.<br>
+      Géron, A. (2022). <em>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</em> (3rd ed.). O'Reilly Media.<br>
+      Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016). <em>Deep Learning</em>. MIT Press.
+    </p>
+  </div>
+
+  <div class="sec-label" style="margin-top:36px;">Reflection</div>
+  <div class="card">
+    <p>Before this assignment, I had a general idea that there were different types of machine learning algorithms, but I had not really thought about how they fit together as a system. Going through the process of organizing them forced me to think more carefully about what actually makes supervised and unsupervised learning different, and why that distinction matters in practice.</p>
+    <p>One thing that surprised me was how much overlap there is across domains. I assumed most algorithms belonged cleanly to one area, like tabular data or computer vision, but algorithms like PCA and SVMs show up in multiple contexts depending on how they are used. That made me realize the categories are more like tendencies than strict boundaries.</p>
+    <p>The generative AI section was the most interesting to organize. I had used tools like ChatGPT and image generators before, but I had not connected them back to specific model architectures. Seeing that Transformers and Diffusion Models are the foundations behind those tools made the course feel more directly relevant to things I already interact with.</p>
+    <p>The main challenge was deciding how much detail to include. There is a lot to say about any one of these algorithms, so the exercise was mostly about finding the right level: enough to be accurate, but simple enough to be readable at a glance.</p>
+  </div>
+
+  <div class="page-footer">AIML-501 | Artifact 1.5 | ML Algorithm Types Visual Framework</div>
+</div>
+
+
+<!-- ====================================================== PAGE: ARTIFACT 2.4  -->
+<div id="a24" class="page">
+
+  <div class="artifact-head">
+    <h2>Neural Network Components</h2>
+    <p>Artifact 2.4 &nbsp;|&nbsp; AIML-501 Model Development</p>
+  </div>
+
+  <!-- Metadata fields -->
+  <div class="meta-grid">
+
+    <div class="meta-box full">
+      <h4>Introduction</h4>
+      <p>A visual presentation of the six core components of a neural network: Layers, Neurons, Weights, Activation Functions, Loss Functions, and Optimization Algorithms. Includes an architecture diagram, component definitions, and a summary of how they all fit together during training.</p>
+    </div>
+
+    <div class="meta-box">
+      <h4>Objective</h4>
+      <p>Define and visually illustrate neural network components, show how data flows through layers, and explain how the parts interact during training.</p>
+    </div>
+
+    <div class="meta-box">
+      <h4>Process</h4>
+      <ul>
+        <li>Explored layers, neurons, and activation functions hands-on using the TensorFlow Neural Network Playground.</li>
+        <li>Reviewed course materials on forward pass, backpropagation, and gradient descent.</li>
+        <li>Built an architecture diagram and wrote concise definitions for each component.</li>
+      </ul>
+    </div>
+
+    <div class="meta-box">
+      <h4>Tools and Technologies Used</h4>
+      <ul>
+        <li>HTML / CSS with SVG (architecture diagram)</li>
+        <li>Microsoft PowerPoint (slide version)</li>
+        <li>TensorFlow Neural Network Playground</li>
+        <li>Course readings and lecture materials</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="sec-label orange" style="margin-top:28px;">Value Proposition</div>
+  <div class="vp-grid">
+    <div class="vp-box">
+      <h4>Unique Value</h4>
+      <p>Makes the connections between components explicit: from what a single neuron does to how the optimizer adjusts thousands of weights over training. Most explanations stop at the architecture and skip the mechanics.</p>
+    </div>
+    <div class="vp-box">
+      <h4>Relevance</h4>
+      <p>Every modern deep learning system is built on these same six components. Understanding them is the prerequisite for debugging models, choosing architectures, and interpreting results in any real project.</p>
+    </div>
+  </div>
+
+  <!-- ARTIFACT CONTENT -->
+  <div class="sec-label" style="margin-top:36px;">Artifact: Visual Presentation</div>
+
+  <div class="sec-label blue" style="margin-top:20px; font-size:0.68rem;">Architecture Diagram: data flow through layers</div>
+  <div class="diagram-wrap">
+    <svg width="720" height="300" viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#cccccc" stroke-width="1" opacity="0.9">
+        <line x1="185" y1="80"  x2="335" y2="60"/>
+        <line x1="185" y1="80"  x2="335" y2="120"/>
+        <line x1="185" y1="80"  x2="335" y2="180"/>
+        <line x1="185" y1="80"  x2="335" y2="240"/>
+        <line x1="185" y1="150" x2="335" y2="60"/>
+        <line x1="185" y1="150" x2="335" y2="120"/>
+        <line x1="185" y1="150" x2="335" y2="180"/>
+        <line x1="185" y1="150" x2="335" y2="240"/>
+        <line x1="185" y1="220" x2="335" y2="60"/>
+        <line x1="185" y1="220" x2="335" y2="120"/>
+        <line x1="185" y1="220" x2="335" y2="180"/>
+        <line x1="185" y1="220" x2="335" y2="240"/>
+        <line x1="385" y1="60"  x2="535" y2="105"/>
+        <line x1="385" y1="60"  x2="535" y2="195"/>
+        <line x1="385" y1="120" x2="535" y2="105"/>
+        <line x1="385" y1="120" x2="535" y2="195"/>
+        <line x1="385" y1="180" x2="535" y2="105"/>
+        <line x1="385" y1="180" x2="535" y2="195"/>
+        <line x1="385" y1="240" x2="535" y2="105"/>
+        <line x1="385" y1="240" x2="535" y2="195"/>
+      </g>
+      <circle cx="160" cy="80"  r="22" fill="#3a6ea5"/>
+      <circle cx="160" cy="150" r="22" fill="#3a6ea5"/>
+      <circle cx="160" cy="220" r="22" fill="#3a6ea5"/>
+      <circle cx="360" cy="60"  r="22" fill="#4a4a4a"/>
+      <circle cx="360" cy="120" r="22" fill="#4a4a4a"/>
+      <circle cx="360" cy="180" r="22" fill="#4a4a4a"/>
+      <circle cx="360" cy="240" r="22" fill="#4a4a4a"/>
+      <circle cx="560" cy="105" r="22" fill="#c07430"/>
+      <circle cx="560" cy="195" r="22" fill="#c07430"/>
+      <text x="160" y="258" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#3a6ea5" font-weight="bold">Input</text>
+      <text x="160" y="272" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#3a6ea5" font-weight="bold">Layer</text>
+      <text x="360" y="275" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#4a4a4a" font-weight="bold">Hidden</text>
+      <text x="360" y="289" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#4a4a4a" font-weight="bold">Layer</text>
+      <text x="560" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#c07430" font-weight="bold">Output</text>
+      <text x="560" y="244" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#c07430" font-weight="bold">Layer</text>
+      <text x="620" y="80"  font-family="Georgia,serif" font-size="11" fill="#333" font-weight="bold">Weights</text>
+      <text x="620" y="96"  font-family="Georgia,serif" font-size="10" fill="#666">Numbers on each</text>
+      <text x="620" y="110" font-family="Georgia,serif" font-size="10" fill="#666">connection that scale</text>
+      <text x="620" y="124" font-family="Georgia,serif" font-size="10" fill="#666">the signal</text>
+      <line x1="615" y1="140" x2="715" y2="140" stroke="#ddd" stroke-width="1"/>
+      <text x="620" y="158" font-family="Georgia,serif" font-size="11" fill="#333" font-weight="bold">Activation</text>
+      <text x="620" y="174" font-family="Georgia,serif" font-size="10" fill="#666">Each neuron decides</text>
+      <text x="620" y="188" font-family="Georgia,serif" font-size="10" fill="#666">whether to fire</text>
+      <line x1="615" y1="204" x2="715" y2="204" stroke="#ddd" stroke-width="1"/>
+      <text x="620" y="222" font-family="Georgia,serif" font-size="11" fill="#333" font-weight="bold">Loss + Optimizer</text>
+      <text x="620" y="238" font-family="Georgia,serif" font-size="10" fill="#666">Measure error and</text>
+      <text x="620" y="252" font-family="Georgia,serif" font-size="10" fill="#666">adjust weights</text>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#aaa"/>
+        </marker>
+      </defs>
+      <line x1="30" y1="150" x2="128" y2="150" stroke="#aaa" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="15" y="140" font-family="Georgia,serif" font-size="10" fill="#999">Data</text>
+      <text x="15" y="153" font-family="Georgia,serif" font-size="10" fill="#999">in</text>
+    </svg>
+  </div>
+
+  <div class="sec-label blue" style="margin-top:28px; font-size:0.68rem;">Component Definitions</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">Component</th>
+        <th style="width:37%">What It Is</th>
+        <th style="width:45%">Role in the Network</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="algo-name">Layers</span></td>
+        <td>Groups of neurons organized in sequence: input, hidden, and output.</td>
+        <td>The input layer receives raw data. Hidden layers find patterns. The output layer produces the final prediction.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Neurons</span></td>
+        <td>Individual processing units, loosely modeled on brain cells.</td>
+        <td>Each neuron takes in values, computes a weighted sum, and passes a result forward to the next layer.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Weights</span></td>
+        <td>Numbers attached to each connection between neurons.</td>
+        <td>Control how much influence one neuron has on the next. The network learns by adjusting these during training.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Activation Functions</span></td>
+        <td>Math functions applied inside each neuron (e.g., ReLU, Sigmoid, Softmax).</td>
+        <td>Decide whether a neuron should activate. Add non-linearity so the network can learn complex patterns.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Loss Functions</span></td>
+        <td>A formula that measures how far off the predictions are from the correct answers.</td>
+        <td>Guides learning. Common examples: Mean Squared Error for regression, Cross-Entropy for classification.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Optimization Algorithms</span></td>
+        <td>Methods that update weights to reduce loss (e.g., SGD, Adam).</td>
+        <td>Take the error signal from the loss function and adjust weights step by step. Adam is most commonly used today.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">How the Components Work Together</div>
+  <div class="how-grid">
+    <div class="how-box">
+      <h4>Forward Pass</h4>
+      <ul>
+        <li>Data enters the input layer and moves through each hidden layer.</li>
+        <li>At each neuron: weights scale the input, then the activation function decides the output.</li>
+        <li>The output layer produces the prediction.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Backpropagation and Learning</h4>
+      <ul>
+        <li>The loss function compares the prediction to the correct answer.</li>
+        <li>The error is sent backward through the network.</li>
+        <li>The optimizer updates weights to reduce the error on the next pass.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Weights and Activation Functions</h4>
+      <ul>
+        <li>Weights are the main thing the network changes as it trains.</li>
+        <li>Without activation functions, the network is just a linear equation regardless of depth.</li>
+        <li>ReLU is the most common hidden-layer choice; Softmax is standard for classification outputs.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Layers and Depth</h4>
+      <ul>
+        <li>More hidden layers let the model learn more abstract features.</li>
+        <li>Too many layers without enough data leads to overfitting.</li>
+        <li>Depth is what makes modern CNNs and Transformers so capable.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Summary</div>
+  <div class="summary-text">
+    Neural networks are often treated as black boxes. Breaking them down visually makes it easier to understand why a model behaves the way it does, which matters for debugging, improving performance, and explaining results to others.
+  </div>
+  <div class="key-cols">
+    <div class="key-col blue-top">
+      <h4>Structure</h4>
+      <ul>
+        <li>Layers organize neurons into a clear data pipeline.</li>
+        <li>Each layer builds on what the previous one learned.</li>
+      </ul>
+    </div>
+    <div class="key-col gray-top">
+      <h4>Learning</h4>
+      <ul>
+        <li>Weights and the optimizer are how the network actually improves.</li>
+        <li>The loss function measures progress toward the correct answer.</li>
+      </ul>
+    </div>
+    <div class="key-col orange-top">
+      <h4>Complexity</h4>
+      <ul>
+        <li>Activation functions allow networks to learn non-linear patterns.</li>
+        <li>Depth adds power but requires more data and careful tuning.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="meta-box full" style="margin-top:28px; background:#fff; border:1px solid #ddd; padding:16px 18px;">
+    <h4>References</h4>
+    <p style="font-size:0.84rem; color:#444; line-height:1.7;">
+      Course materials, AIML-501 Model Development, Indiana Wesleyan University.<br>
+      TensorFlow Neural Network Playground. (n.d.). Retrieved from https://playground.tensorflow.org<br>
+      Géron, A. (2022). <em>Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow</em> (3rd ed.). O'Reilly Media.<br>
+      LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015). Deep learning. <em>Nature, 521</em>, 436-444.
+    </p>
+  </div>
+
+  <div class="sec-label" style="margin-top:36px;">Reflection</div>
+  <div class="card">
+    <p>Before this assignment, I had a surface-level understanding of neural networks. I knew they were made up of layers and neurons, but I had not really thought about how all the individual pieces connect to make learning actually happen.</p>
+    <p>The part that clicked the most for me was the relationship between weights, loss functions, and optimization algorithms. I always thought of a neural network as something that just trains automatically, but now I understand that training is really just a loop: the model makes a prediction, the loss function measures how wrong it was, and the optimizer adjusts the weights to do better next time. Once I saw it that way, it made a lot more sense.</p>
+    <p>I also found activation functions more interesting than I expected. I had seen ReLU mentioned before but did not know why it was used. Understanding that without activation functions the whole network collapses to a single linear transformation helped me see why they matter so much.</p>
+    <p>Creating the architecture diagram was useful. Mapping out the input, hidden, and output layers visually helped me think about what is actually happening when data flows through the network. It also made me realize how many weights are involved even in a small network with just a few neurons per layer.</p>
+    <p>Overall, this assignment helped me build a clearer mental model of neural networks that I think will be useful as the course moves into more advanced topics.</p>
+  </div>
+
+  <div class="page-footer">AIML-501 | Artifact 2.4 | Neural Network Components</div>
+</div>
+
+
+<!-- ====================================================== SCRIPT  -->
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
