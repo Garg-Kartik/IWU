@@ -266,6 +266,7 @@
   <button class="tab-btn" onclick="showTab('a15', this)">Artifact 1.5: ML Algorithm Types</button>
   <button class="tab-btn" onclick="showTab('a24', this)">Artifact 2.4: Neural Network Components</button>
   <button class="tab-btn" onclick="showTab('a34', this)">Artifact 3.4: AI Infrastructure</button>
+  <button class="tab-btn" onclick="showTab('a44', this)">Artifact 4.4: Explainability</button>
 </nav>
 
 
@@ -290,6 +291,7 @@
       <li><strong>Artifact 1.5: ML Algorithm Types</strong> - a visual reference guide to 8+ algorithms organized by learning type and domain.</li>
       <li><strong>Artifact 2.4: Neural Network Components</strong> - architecture diagram and breakdown of the six core neural network components.</li>
       <li><strong>Artifact 3.4: AI Infrastructure</strong> - visual guide to the LLM training pipeline and resource costs across major models (GPT-4, Claude, LLaMA, Gemini).</li>
+      <li><strong>Artifact 4.4: Explainability</strong> - overview of Explainable AI, the challenges of interpreting LLM decisions, validation metrics, and current industry approaches to transparency.</li>
     </ul>
     <p style="margin-top:10px; font-size:0.83rem; color:#777; font-style:italic;">More artifacts will be added as the course progresses.</p>
   </div>
@@ -990,6 +992,209 @@
   </div>
 
   <div class="page-footer">AIML-501 | Artifact 3.4 | AI Infrastructure and LLM Training Costs</div>
+</div>
+
+
+<!-- ====================================================== PAGE: ARTIFACT 4.4  -->
+<div id="a44" class="page">
+
+  <div class="artifact-head">
+    <h2>Explainable AI: Transparency, Validation, and Trust</h2>
+    <p>Artifact 4.4 &nbsp;|&nbsp; AIML-501 Model Development</p>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-box full">
+      <h4>Introduction</h4>
+      <p>Explainable AI (XAI) is about making AI decisions understandable. As LLMs are used in healthcare, finance, and law, knowing why a model produced a given output matters. This artifact covers the challenges of LLM explainability, how validation metrics build trust, and what major AI organizations are doing about it.</p>
+    </div>
+    <div class="meta-box">
+      <h4>Objective</h4>
+      <p>Define XAI, highlight the main obstacles to interpretability, and show how metrics and industry techniques are used to address them.</p>
+    </div>
+    <div class="meta-box">
+      <h4>Process</h4>
+      <ul>
+        <li>Reviewed course materials on model transparency.</li>
+        <li>Researched explainability approaches from OpenAI, Anthropic, Google, and Meta.</li>
+      </ul>
+    </div>
+    <div class="meta-box">
+      <h4>Tools Used</h4>
+      <ul>
+        <li>HTML / CSS</li>
+        <li>Course readings and AI research publications</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ARTIFACT CONTENT -->
+  <div class="sec-label" style="margin-top:36px;">Artifact: Visual Presentation</div>
+
+  <!-- WHAT IS XAI -->
+  <div class="sec-label blue" style="margin-top:20px; font-size:0.68rem;">What is Explainable AI?</div>
+  <div class="summary-text">
+    <strong>Explainable AI (XAI)</strong> refers to methods that let humans understand why an AI system produced a given output. For LLMs, that means answering: why this response, what did the model focus on, and how reliable is it. In high-stakes areas like medicine, law, and finance, that ability to explain is not optional.
+  </div>
+
+  <!-- CHALLENGES -->
+  <div class="sec-label blue" style="margin-top:28px; font-size:0.68rem;">Challenges in Explainability</div>
+  <div class="rel-grid">
+    <div class="rel-box">
+      <h4>Black Box Complexity</h4>
+      <ul>
+        <li>Reasoning is spread across billions of parameters with no single part responsible for any one output.</li>
+        <li>Bigger models are generally more capable but harder to interpret.</li>
+      </ul>
+    </div>
+    <div class="rel-box">
+      <h4>Post-Hoc Explanation Gap</h4>
+      <ul>
+        <li>Most explanations are generated after the fact, not from the model's actual internal process.</li>
+        <li>A model's chain-of-thought reasoning may not reflect what it actually computed.</li>
+      </ul>
+    </div>
+    <div class="rel-box">
+      <h4>Bias and Data Quality</h4>
+      <ul>
+        <li>Models trained on biased data produce biased outputs that can be hard to detect.</li>
+        <li>High accuracy overall does not mean the model is equally reliable across all groups.</li>
+      </ul>
+    </div>
+    <div class="rel-box">
+      <h4>Regulatory Pressure</h4>
+      <ul>
+        <li>The EU AI Act requires explainability for high-risk applications.</li>
+        <li>Compliance requirements are moving faster than the research in many areas.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- VALIDATION AND METRICS -->
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Validation and Performance Metrics</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">Metric / Technique</th>
+        <th style="width:22%">What It Measures</th>
+        <th style="width:30%">How It Contributes to Trust</th>
+        <th style="width:28%">Common Use Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="algo-name">Accuracy / F1</span></td>
+        <td>How often the model is correct; F1 balances precision and recall.</td>
+        <td>F1 is better than accuracy alone when one class is much rarer than the other.</td>
+        <td>Classification, sentiment analysis, intent detection.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">BLEU / ROUGE</span></td>
+        <td>Word-level overlap between model output and a reference answer.</td>
+        <td>Useful for standardized comparison, though it misses meaning and fluency.</td>
+        <td>Translation, summarization, text generation.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Human Evaluation</span></td>
+        <td>Human raters judge helpfulness, accuracy, safety, and fluency.</td>
+        <td>Catches what automated metrics miss; closest to real user experience.</td>
+        <td>RLHF, safety review, product quality checks.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Red-Teaming</span></td>
+        <td>Adversarial testing to surface failure modes and unsafe outputs.</td>
+        <td>Shows safety was actively tested, not just assumed.</td>
+        <td>Pre-release safety evaluation for all major LLMs.</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Benchmarks (MMLU, TruthfulQA)</span></td>
+        <td>Standardized tests covering reasoning, knowledge, and safety.</td>
+        <td>Allows comparison across models and tracks improvement over time.</td>
+        <td>Model releases, research papers, procurement.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- INDUSTRY SOLUTIONS -->
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Current Industry Solutions and Techniques</div>
+  <div class="how-grid">
+    <div class="how-box">
+      <h4>Chain-of-Thought Prompting</h4>
+      <ul>
+        <li>Asking the model to reason step by step before answering makes its intermediate logic visible.</li>
+        <li>Used in OpenAI's o1/o3 models, which show reasoning traces to users.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Constitutional AI (Anthropic)</h4>
+      <ul>
+        <li>Models are trained against an explicit set of written principles rather than opaque human ratings alone.</li>
+        <li>Makes the training process more auditable and the behavior more predictable.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Attention Visualization</h4>
+      <ul>
+        <li>Attention maps highlight which parts of the input the model focused on most.</li>
+        <li>Useful for understanding model behavior, though not a complete picture of internal reasoning.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Model Cards (Google, Meta, Anthropic)</h4>
+      <ul>
+        <li>Structured documents that describe what a model can and cannot do, known failure modes, and intended use cases.</li>
+        <li>Give developers and users a starting point for evaluating whether a model is appropriate for their context.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Key Takeaways</div>
+  <div class="key-cols">
+    <div class="key-col blue-top">
+      <h4>Explainability is required, not optional</h4>
+      <ul>
+        <li>In regulated sectors, unexplained AI decisions carry legal and ethical risk.</li>
+        <li>Transparency has to be built into systems from the start, not added later.</li>
+      </ul>
+    </div>
+    <div class="key-col gray-top">
+      <h4>No single metric is enough</h4>
+      <ul>
+        <li>Automated scores, human evaluation, and adversarial testing each catch different problems.</li>
+        <li>Benchmark scores can be misleading; real-world testing matters more.</li>
+      </ul>
+    </div>
+    <div class="key-col orange-top">
+      <h4>The field is still catching up</h4>
+      <ul>
+        <li>Current tools give partial insight into model behavior, not full interpretability.</li>
+        <li>Mechanistic interpretability research is working to close that gap.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="meta-box full" style="margin-top:28px; background:#fff; border:1px solid #ddd; padding:16px 18px;">
+    <h4>References</h4>
+    <p style="font-size:0.84rem; color:#444; line-height:1.7;">
+      Course materials, AIML-501 Model Development, Indiana Wesleyan University.<br>
+      Anthropic. (2022). <em>Constitutional AI: Harmlessness from AI Feedback</em>. arXiv:2212.08073.<br>
+      Ribeiro, M. T., Singh, S., &amp; Guestrin, C. (2016). "Why Should I Trust You?": Explaining the predictions of any classifier. <em>arXiv:1602.04938</em>.<br>
+      Lundberg, S. M., &amp; Lee, S.-I. (2017). A unified approach to interpreting model predictions. <em>NeurIPS 2017</em>.<br>
+      Mitchell, M., et al. (2019). Model cards for model reporting. <em>ACM FAccT 2019</em>.<br>
+      European Parliament. (2024). <em>EU Artificial Intelligence Act</em>. Official Journal of the European Union.
+    </p>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="sec-label" style="margin-top:36px;">Reflection</div>
+  <div class="card">
+    <p>I came into this assignment thinking explainability was mostly a technical problem, but it turned out to be just as much a regulatory and organizational one. The post-hoc explanation gap stuck with me the most: a model can produce a plausible-sounding explanation of its reasoning that does not actually reflect what happened internally. That is a real issue in any context where accountability matters, and chain-of-thought prompting only partially addresses it.</p>
+    <p>What I found encouraging is that practical tools already exist: model cards, red-teaming, constitutional AI, and benchmarks like TruthfulQA are all real attempts to build accountability into the development process rather than tacking it on at the end. Full interpretability is still a long way off, but the direction of the work is clear.</p>
+  </div>
+
+  <div class="page-footer">AIML-501 | Artifact 4.4 | Explainable AI: Transparency, Validation, and Trust</div>
 </div>
 
 
