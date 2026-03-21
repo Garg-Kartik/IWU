@@ -163,8 +163,87 @@
     /* ---- Page footer ---- */
     .page-footer { text-align: center; margin-top: 50px; font-size: 0.72rem; color: #bbb; border-top: 1px solid #eee; padding-top: 14px; }
 
+    /* ---- Training pipeline ---- */
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 16px 0;
+      align-items: stretch;
+    }
+    .pipe-step {
+      flex: 1;
+      min-width: 120px;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 14px 12px;
+      text-align: center;
+      position: relative;
+    }
+    .pipe-step + .pipe-step {
+      border-left: none;
+    }
+    .pipe-step::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 10px solid #ddd;
+      z-index: 2;
+    }
+    .pipe-step:last-child::after { display: none; }
+    .pipe-num {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 50%;
+      background: #3a6ea5;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .pipe-step h5 {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #1e2a38;
+      margin-bottom: 4px;
+    }
+    .pipe-step p {
+      font-size: 0.72rem;
+      color: #666;
+      line-height: 1.45;
+    }
+
+    /* ---- Resource grid ---- */
+    .res-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .res-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: 3px solid #3a6ea5;
+      padding: 14px 16px;
+    }
+    .res-box.orange-top { border-top-color: #c07430; }
+    .res-box.gray-top   { border-top-color: #4a4a4a; }
+    .res-box.green-top  { border-top-color: #3a7a5a; }
+    .res-box h4 { font-size: 0.86rem; font-weight: bold; margin-bottom: 8px; color: #1e2a38; }
+    .res-box ul { padding-left: 16px; font-size: 0.82rem; line-height: 1.6; color: #333; }
+
     @media (max-width: 660px) {
-      .rel-grid, .how-grid, .key-cols, .meta-grid, .vp-grid { grid-template-columns: 1fr; }
+      .rel-grid, .how-grid, .key-cols, .meta-grid, .vp-grid, .res-grid { grid-template-columns: 1fr; }
+      .pipeline { flex-direction: column; }
+      .pipe-step::after { display: none; }
       .meta-box.full { grid-column: auto; }
       .tab-btn { padding: 11px 12px; font-size: 0.78rem; }
       .page { padding: 0 16px 50px; }
@@ -186,6 +265,7 @@
   <button class="tab-btn active" onclick="showTab('home', this)">About Me</button>
   <button class="tab-btn" onclick="showTab('a15', this)">Artifact 1.5: ML Algorithm Types</button>
   <button class="tab-btn" onclick="showTab('a24', this)">Artifact 2.4: Neural Network Components</button>
+  <button class="tab-btn" onclick="showTab('a34', this)">Artifact 3.4: AI Infrastructure</button>
 </nav>
 
 
@@ -209,6 +289,7 @@
     <ul>
       <li><strong>Artifact 1.5: ML Algorithm Types</strong> - a visual reference guide to 8+ algorithms organized by learning type and domain.</li>
       <li><strong>Artifact 2.4: Neural Network Components</strong> - architecture diagram and breakdown of the six core neural network components.</li>
+      <li><strong>Artifact 3.4: AI Infrastructure</strong> - visual guide to the LLM training pipeline and resource costs across major models (GPT-4, Claude, LLaMA, Gemini).</li>
     </ul>
     <p style="margin-top:10px; font-size:0.83rem; color:#777; font-style:italic;">More artifacts will be added as the course progresses.</p>
   </div>
@@ -679,6 +760,236 @@
   </div>
 
   <div class="page-footer">AIML-501 | Artifact 2.4 | Neural Network Components</div>
+</div>
+
+
+<!-- ====================================================== PAGE: ARTIFACT 3.4  -->
+<div id="a34" class="page">
+
+  <div class="artifact-head">
+    <h2>AI Infrastructure: Training Generative AI LLMs</h2>
+    <p>Artifact 3.4 &nbsp;|&nbsp; AIML-501 Model Development</p>
+  </div>
+
+  <div class="meta-grid">
+
+    <div class="meta-box full">
+      <h4>Introduction</h4>
+      <p>Training a large language model requires a coordinated pipeline of steps and a massive amount of resources. This artifact visualizes that pipeline from data collection through deployment and compares the real-world resource costs across four prominent models: GPT-4 (OpenAI), Claude (Anthropic), LLaMA 3 (Meta), and Gemini Ultra (Google). Understanding these costs matters for anyone making decisions about AI adoption, investment, or development.</p>
+    </div>
+
+    <div class="meta-box">
+      <h4>Objective</h4>
+      <p>Illustrate the key steps in LLM training and show how resource requirements translate into real costs across major models, including compute, energy, data, and time.</p>
+    </div>
+
+    <div class="meta-box">
+      <h4>Process</h4>
+      <ul>
+        <li>Reviewed published research and public disclosures on LLM training costs.</li>
+        <li>Mapped the common training pipeline shared across GPT, Claude, LLaMA, and Gemini.</li>
+        <li>Compiled resource estimates from technical reports and independent analyses.</li>
+      </ul>
+    </div>
+
+    <div class="meta-box">
+      <h4>Tools and Technologies Used</h4>
+      <ul>
+        <li>HTML / CSS (visual layout)</li>
+        <li>Course readings and lecture materials</li>
+        <li>OpenAI, Meta, Google, and Anthropic technical reports</li>
+        <li>Published cost analyses and ML benchmarks</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="sec-label orange" style="margin-top:28px;">Value Proposition</div>
+  <div class="vp-grid">
+    <div class="vp-box">
+      <h4>Unique Value</h4>
+      <p>Connects the abstract steps of LLM training to concrete numbers. Rather than describing the pipeline in general terms, this artifact shows what it actually costs to train at scale using specific real-world models as examples.</p>
+    </div>
+    <div class="vp-box">
+      <h4>Relevance</h4>
+      <p>As AI becomes part of business and product strategy, understanding infrastructure costs is increasingly important. The gap between "we will use AI" and "here is what that actually requires" is one of the most common blind spots in the field.</p>
+    </div>
+  </div>
+
+  <!-- ARTIFACT CONTENT -->
+  <div class="sec-label" style="margin-top:36px;">Artifact: Visual Presentation</div>
+
+  <!-- TRAINING PIPELINE -->
+  <div class="sec-label blue" style="margin-top:20px; font-size:0.68rem;">LLM Training Pipeline: From Data to Deployment</div>
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-num">1</div>
+      <h5>Data Collection</h5>
+      <p>Web crawls, books, code, licensed data. Trillions of tokens gathered from diverse sources.</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">2</div>
+      <h5>Preprocessing</h5>
+      <p>Deduplication, quality filtering, tokenization. Bad data removed before training starts.</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">3</div>
+      <h5>Pre-training</h5>
+      <p>Model learns to predict the next token across the full dataset. Most expensive step.</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">4</div>
+      <h5>Fine-tuning</h5>
+      <p>Supervised training on curated instruction-following data to improve usefulness.</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">5</div>
+      <h5>Alignment (RLHF)</h5>
+      <p>Human feedback used to steer model behavior toward helpful, safe responses.</p>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-num">6</div>
+      <h5>Deployment</h5>
+      <p>Inference optimization, safety testing, and API rollout. Ongoing cost after launch.</p>
+    </div>
+  </div>
+
+  <!-- COST COMPARISON TABLE -->
+  <div class="sec-label blue" style="margin-top:32px; font-size:0.68rem;">Resource Cost Comparison Across Major Models</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">Model</th>
+        <th style="width:14%">Parameters</th>
+        <th style="width:22%">Compute Hardware</th>
+        <th style="width:18%">Estimated Training Cost</th>
+        <th style="width:16%">Energy Use</th>
+        <th style="width:14%">Training Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="algo-name">GPT-4</span><br><span style="font-size:0.76rem; color:#888;">OpenAI</span></td>
+        <td>~1.8T (est.)</td>
+        <td>~25,000 A100 GPUs across multiple clusters</td>
+        <td>~$100M+ (widely cited estimate)</td>
+        <td>~50 GWh (est.)</td>
+        <td>~90-100 days</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Claude 3 Opus</span><br><span style="font-size:0.76rem; color:#888;">Anthropic</span></td>
+        <td>Not disclosed</td>
+        <td>TPU v4/v5 clusters via Google Cloud</td>
+        <td>~$50-75M (independent est.)</td>
+        <td>Not disclosed</td>
+        <td>Not disclosed</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">LLaMA 3 405B</span><br><span style="font-size:0.76rem; color:#888;">Meta</span></td>
+        <td>405B</td>
+        <td>~16,000 H100 GPUs (Meta cluster)</td>
+        <td>~$10-20M (est.)</td>
+        <td>~529 MWh</td>
+        <td>~77 days</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">Gemini Ultra</span><br><span style="font-size:0.76rem; color:#888;">Google</span></td>
+        <td>Not disclosed</td>
+        <td>TPU v5e clusters (Google infrastructure)</td>
+        <td>~$191M (independent est.)</td>
+        <td>~50 GWh (est.)</td>
+        <td>Not disclosed</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.74rem; color:#999; margin-top:6px; font-style:italic;">Note: Cost figures are estimates from published analyses. Companies do not always disclose exact training costs or parameter counts.</p>
+
+  <!-- RESOURCE CATEGORIES -->
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Resource Categories Explained</div>
+  <div class="res-grid">
+    <div class="res-box">
+      <h4>Data</h4>
+      <ul>
+        <li>Trillions of tokens sourced from Common Crawl, books, Wikipedia, GitHub, and licensed datasets.</li>
+        <li>Quality filtering can remove 70-90% of raw data before training begins.</li>
+        <li>Data acquisition and curation is a significant but often underreported cost.</li>
+      </ul>
+    </div>
+    <div class="res-box orange-top">
+      <h4>Compute</h4>
+      <ul>
+        <li>Requires thousands of high-end GPUs or TPUs running in parallel for weeks or months.</li>
+        <li>A single H100 GPU costs ~$30,000 to buy or ~$2-3/hour to rent on cloud platforms.</li>
+        <li>Hardware interconnects (InfiniBand, NVLink) are critical for distributed training efficiency.</li>
+      </ul>
+    </div>
+    <div class="res-box gray-top">
+      <h4>Energy</h4>
+      <ul>
+        <li>Training a single large model can consume as much electricity as hundreds of homes use in a year.</li>
+        <li>Data center cooling adds roughly 30-40% on top of direct compute power usage.</li>
+        <li>Carbon impact varies significantly by energy source and geography of the data center.</li>
+      </ul>
+    </div>
+    <div class="res-box green-top">
+      <h4>Time</h4>
+      <ul>
+        <li>Pre-training alone can take 60-100+ days even with thousands of GPUs running in parallel.</li>
+        <li>Fine-tuning and alignment add weeks on top of the pre-training run.</li>
+        <li>A failed or unstable training run means restarting, which multiplies cost and time significantly.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KEY TAKEAWAYS -->
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Key Takeaways</div>
+  <div class="key-cols">
+    <div class="key-col blue-top">
+      <h4>Scale</h4>
+      <ul>
+        <li>Training frontier LLMs requires infrastructure that only a handful of organizations can afford.</li>
+        <li>The gap between open-source and closed models is as much about resources as research.</li>
+      </ul>
+    </div>
+    <div class="key-col gray-top">
+      <h4>Tradeoffs</h4>
+      <ul>
+        <li>More parameters and data generally improve performance but raise cost non-linearly.</li>
+        <li>Efficiency research (smaller models, better data) is driven by the need to reduce these costs.</li>
+      </ul>
+    </div>
+    <div class="key-col orange-top">
+      <h4>Ongoing Costs</h4>
+      <ul>
+        <li>Training is a one-time cost; inference (serving the model) is continuous and often larger at scale.</li>
+        <li>Fine-tuning and alignment must be repeated as models are updated or improved.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="meta-box full" style="margin-top:28px; background:#fff; border:1px solid #ddd; padding:16px 18px;">
+    <h4>References</h4>
+    <p style="font-size:0.84rem; color:#444; line-height:1.7;">
+      Course materials, AIML-501 Model Development, Indiana Wesleyan University.<br>
+      Meta AI. (2024). <em>The Llama 3 Herd of Models</em>. arXiv:2407.21783.<br>
+      Epoch AI. (2023). <em>Trends in Training Dataset Sizes</em>. Retrieved from https://epochai.org<br>
+      Luccioni, A. S., &amp; Hernandez-Garcia, A. (2023). Counting carbon: A survey of factors influencing the emissions of machine learning. <em>arXiv:2302.08476</em>.<br>
+      Anthropic. (2024). <em>The Claude 3 Model Family: Opus, Sonnet, Haiku</em>. Model card.<br>
+      Google DeepMind. (2023). <em>Gemini: A Family of Highly Capable Multimodal Models</em>. arXiv:2312.11805.
+    </p>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="sec-label" style="margin-top:36px;">Reflection</div>
+  <div class="card">
+    <p>Before this assignment, I understood in a general sense that training large language models was expensive, but I had not thought carefully about what that actually means in practice. Putting specific numbers next to model names made the scale feel real in a way that general descriptions do not.</p>
+    <p>What surprised me most was how much the costs vary across organizations. Meta's LLaMA 3 405B was trained for a fraction of what GPT-4 or Gemini Ultra reportedly cost, which made me think about how much of the difference comes down to data quality, architecture choices, and training efficiency rather than just throwing more compute at the problem.</p>
+    <p>The pipeline itself was also clarifying. I knew there was a "training process" but I had not mapped out how many distinct phases there are, and how different they are from each other. Pre-training and RLHF are almost completely different kinds of work, and each requires different data, infrastructure, and expertise.</p>
+    <p>The hardest part of this assignment was the lack of transparency. Most organizations do not publish detailed training costs, so many of the numbers are estimates from outside analyses. That itself is an interesting observation: the infrastructure behind the AI tools people use every day is largely opaque, even to people in the field.</p>
+  </div>
+
+  <div class="page-footer">AIML-501 | Artifact 3.4 | AI Infrastructure and LLM Training Costs</div>
 </div>
 
 
