@@ -240,6 +240,33 @@
     .res-box h4 { font-size: 0.86rem; font-weight: bold; margin-bottom: 8px; color: #1e2a38; }
     .res-box ul { padding-left: 16px; font-size: 0.82rem; line-height: 1.6; color: #333; }
 
+    /* ---- Rating badges ---- */
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: #fff;
+    }
+    .b-green  { background: #3a7a5a; }
+    .b-yellow { background: #b07a10; }
+    .b-red    { background: #a03030; }
+    .b-blue   { background: #3a6ea5; }
+
+    /* ---- Domain tag in table ---- */
+    .domain-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: bold;
+      padding: 1px 7px;
+      border-radius: 10px;
+      color: #fff;
+    }
+    .d-nlp  { background: #c0392b; }
+    .d-cv   { background: #8b4fa8; }
+    .d-tab  { background: #4a9e6b; }
+
     @media (max-width: 660px) {
       .rel-grid, .how-grid, .key-cols, .meta-grid, .vp-grid, .res-grid { grid-template-columns: 1fr; }
       .pipeline { flex-direction: column; }
@@ -267,6 +294,7 @@
   <button class="tab-btn" onclick="showTab('a24', this)">Artifact 2.4: Neural Network Components</button>
   <button class="tab-btn" onclick="showTab('a34', this)">Artifact 3.4: AI Infrastructure</button>
   <button class="tab-btn" onclick="showTab('a44', this)">Artifact 4.4: Explainability</button>
+  <button class="tab-btn" onclick="showTab('a54', this)">Artifact 5.4: Model Selection</button>
 </nav>
 
 
@@ -292,6 +320,7 @@
       <li><strong>Artifact 2.4: Neural Network Components</strong> - architecture diagram and breakdown of the six core neural network components.</li>
       <li><strong>Artifact 3.4: AI Infrastructure</strong> - visual guide to the LLM training pipeline and resource costs across major models (GPT-4, Claude, LLaMA, Gemini).</li>
       <li><strong>Artifact 4.4: Explainability</strong> - overview of Explainable AI, the challenges of interpreting LLM decisions, validation metrics, and current industry approaches to transparency.</li>
+      <li><strong>Artifact 5.4: Model Selection</strong> - decision matrix comparing pre-trained models across NLP, Computer Vision, and Tabular domains on size, accuracy, speed, and explainability.</li>
     </ul>
     <p style="margin-top:10px; font-size:0.83rem; color:#777; font-style:italic;">More artifacts will be added as the course progresses.</p>
   </div>
@@ -1195,6 +1224,166 @@
   </div>
 
   <div class="page-footer">AIML-501 | Artifact 4.4 | Explainable AI: Transparency, Validation, and Trust</div>
+</div>
+
+
+<!-- ====================================================== PAGE: ARTIFACT 5.4  -->
+<div id="a54" class="page">
+
+  <div class="artifact-head">
+    <h2>Pre-Trained Model Selection: Decision Matrix</h2>
+    <p>Artifact 5.4 &nbsp;|&nbsp; AIML-501 Model Development</p>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-box full">
+      <h4>Introduction</h4>
+      <p>Choosing the right pre-trained model means balancing size, accuracy, speed, and interpretability against the requirements of the task. A model that performs well in one domain or deployment context may be a poor fit in another. This artifact compares six widely used pre-trained models across three domains (NLP/Generative AI, Computer Vision, and Tabular Data) to show how those trade-offs play out in practice.</p>
+    </div>
+    <div class="meta-box">
+      <h4>Methodology</h4>
+      <p>Models were selected to cover a range of sizes and capabilities within each domain. Data on parameters, benchmark performance, inference speed, and interpretability was drawn from published model documentation, benchmark leaderboards, and course materials.</p>
+    </div>
+    <div class="meta-box">
+      <h4>Models Covered</h4>
+      <ul>
+        <li><strong>NLP/GenAI:</strong> GPT-4o, BERT-base</li>
+        <li><strong>Computer Vision:</strong> EfficientNet-B7, MobileNetV3-Small</li>
+        <li><strong>Tabular:</strong> XGBoost, LightGBM</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DECISION MATRIX -->
+  <div class="sec-label" style="margin-top:36px;">Artifact: Decision Matrix</div>
+  <div class="sec-label blue" style="margin-top:20px; font-size:0.68rem;">Model Comparison Across Domains</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%">Model</th>
+        <th style="width:10%">Domain</th>
+        <th style="width:14%">Size (Parameters)</th>
+        <th style="width:16%">Accuracy (Benchmark)</th>
+        <th style="width:12%">Speed</th>
+        <th style="width:12%">Explainability</th>
+        <th style="width:20%">Best Used For</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="algo-name">GPT-4o</span><br><span style="font-size:0.76rem;color:#888;">OpenAI</span></td>
+        <td><span class="domain-pill d-nlp">NLP</span></td>
+        <td>~200B+ (est.)</td>
+        <td>MMLU: ~88%<br><span class="badge b-green">High</span></td>
+        <td><span class="badge b-red">Slow</span><br>API latency, cloud only</td>
+        <td><span class="badge b-red">Low</span><br>Black box</td>
+        <td>Complex language tasks, code generation, multimodal reasoning</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">BERT-base</span><br><span style="font-size:0.76rem;color:#888;">Google</span></td>
+        <td><span class="domain-pill d-nlp">NLP</span></td>
+        <td>110M</td>
+        <td>GLUE: ~79%<br><span class="badge b-yellow">Medium</span></td>
+        <td><span class="badge b-green">Fast</span><br>Runs locally, low latency</td>
+        <td><span class="badge b-yellow">Medium</span><br>Attention maps available</td>
+        <td>Text classification, NER, semantic search, fine-tuning on domain data</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">EfficientNet-B7</span><br><span style="font-size:0.76rem;color:#888;">Google</span></td>
+        <td><span class="domain-pill d-cv">Vision</span></td>
+        <td>66M</td>
+        <td>ImageNet top-1: 84%<br><span class="badge b-green">High</span></td>
+        <td><span class="badge b-yellow">Moderate</span><br>~20ms GPU</td>
+        <td><span class="badge b-yellow">Medium</span><br>Grad-CAM supported</td>
+        <td>High-accuracy image classification where compute is available</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">MobileNetV3-Small</span><br><span style="font-size:0.76rem;color:#888;">Google</span></td>
+        <td><span class="domain-pill d-cv">Vision</span></td>
+        <td>2.5M</td>
+        <td>ImageNet top-1: ~67%<br><span class="badge b-yellow">Medium</span></td>
+        <td><span class="badge b-green">Very Fast</span><br>&lt;1ms on mobile</td>
+        <td><span class="badge b-green">Higher</span><br>Small, traceable</td>
+        <td>Mobile and edge deployments where speed and size matter more than accuracy</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">XGBoost</span><br><span style="font-size:0.76rem;color:#888;">DMLC</span></td>
+        <td><span class="domain-pill d-tab">Tabular</span></td>
+        <td>N/A (tree-based)</td>
+        <td>Task-dependent, top performer on most tabular benchmarks<br><span class="badge b-green">High</span></td>
+        <td><span class="badge b-green">Fast</span><br>Milliseconds per prediction</td>
+        <td><span class="badge b-green">High</span><br>SHAP values built in</td>
+        <td>Fraud detection, credit scoring, any structured data classification or regression</td>
+      </tr>
+      <tr>
+        <td><span class="algo-name">LightGBM</span><br><span style="font-size:0.76rem;color:#888;">Microsoft</span></td>
+        <td><span class="domain-pill d-tab">Tabular</span></td>
+        <td>N/A (tree-based)</td>
+        <td>Comparable to XGBoost; faster on large datasets<br><span class="badge b-green">High</span></td>
+        <td><span class="badge b-green">Very Fast</span><br>Fastest on large tabular data</td>
+        <td><span class="badge b-green">High</span><br>Feature importance, SHAP</td>
+        <td>Large tabular datasets where training speed is a constraint</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ANALYSIS BY DOMAIN -->
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Analysis and Recommendations by Domain</div>
+  <div class="how-grid">
+    <div class="how-box">
+      <h4>NLP / Generative AI</h4>
+      <ul>
+        <li>GPT-4o is the most capable but the least interpretable and most expensive to run. It is best when accuracy on complex tasks is the priority and compute cost is acceptable.</li>
+        <li>BERT-base is the better choice when you need something that runs locally, is fast, and can be fine-tuned on domain-specific data. It is also more interpretable via attention visualization.</li>
+        <li>For most practical NLP tasks (classification, search, extraction), BERT-base is the more efficient option.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Computer Vision</h4>
+      <ul>
+        <li>EfficientNet-B7 offers the best ImageNet accuracy in this comparison but requires a GPU and meaningful compute at inference time.</li>
+        <li>MobileNetV3-Small trades accuracy for speed and size. At 2.5M parameters it runs on mobile and edge devices with sub-millisecond latency.</li>
+        <li>If the deployment target is a server with a GPU and accuracy matters, use EfficientNet. If it is a phone or edge device, use MobileNet.</li>
+      </ul>
+    </div>
+    <div class="how-box">
+      <h4>Tabular Data</h4>
+      <ul>
+        <li>Both XGBoost and LightGBM consistently outperform deep learning on structured tabular data while remaining fast and interpretable.</li>
+        <li>XGBoost is the default choice for most tabular tasks. LightGBM is preferred when datasets are very large or training time is a constraint.</li>
+        <li>Both support SHAP values out of the box, making them the most explainable models in this comparison.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONCLUSION -->
+  <div class="sec-label gray" style="margin-top:32px; font-size:0.68rem;">Conclusion</div>
+  <div class="summary-text">
+    There is no single best model. The right choice depends on the domain, the deployment environment, and how much the application requires interpretability. Tabular models like XGBoost and LightGBM are the most explainable and efficient. Vision models split cleanly between accuracy-first (EfficientNet) and speed-first (MobileNet). In NLP, the choice between a large generative model and a smaller encoder model comes down to the complexity of the task and whether the system needs to run locally. Understanding these trade-offs is a prerequisite for responsible model selection.
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="meta-box full" style="margin-top:28px; background:#fff; border:1px solid #ddd; padding:16px 18px;">
+    <h4>References</h4>
+    <p style="font-size:0.84rem; color:#444; line-height:1.7;">
+      Course materials, AIML-501 Model Development, Indiana Wesleyan University.<br>
+      Chen, T., &amp; Guestrin, C. (2016). XGBoost: A scalable tree boosting system. <em>KDD 2016</em>.<br>
+      Ke, G., et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. <em>NeurIPS 2017</em>.<br>
+      Tan, M., &amp; Le, Q. V. (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. <em>ICML 2019</em>.<br>
+      Howard, A., et al. (2019). Searching for MobileNetV3. <em>ICCV 2019</em>.<br>
+      Devlin, J., et al. (2019). BERT: Pre-training of deep bidirectional transformers. <em>NAACL 2019</em>.
+    </p>
+  </div>
+
+  <!-- REFLECTION -->
+  <div class="sec-label" style="margin-top:36px;">Reflection</div>
+  <div class="card">
+    <p>What stood out most when doing this comparison was how different the trade-off landscape looks across domains. In NLP, the main tension is between capability and interpretability: the more powerful the model, the harder it is to explain. In computer vision, it is more about deployment context: the same accuracy gap that matters a lot for a medical imaging system may be irrelevant for a mobile app. In tabular data, the trade-offs almost disappear because models like XGBoost and LightGBM are both fast and interpretable, which is part of why they have held up so well against deep learning on structured data.</p>
+    <p>Building the decision matrix forced me to think about what "best" actually means in each situation. I came in thinking accuracy was the main criterion and left thinking it is usually only one of three or four things that actually matter when choosing a model for a real application.</p>
+  </div>
+
+  <div class="page-footer">AIML-501 | Artifact 5.4 | Pre-Trained Model Selection: Decision Matrix</div>
 </div>
 
 
